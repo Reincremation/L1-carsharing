@@ -1,164 +1,165 @@
 <!DOCTYPE html>
+
 <html lang="ru">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
    Автомобили — DriveNow
   </title>
-  <link href="css/style.css" rel="stylesheet"/>
- </head>
- <body class="page">
-  <header class="site-header">
-   <h1 class="site-header__title">
+<link href="css/style.css" rel="stylesheet"/>
+</head>
+<body class="page page_catalog"><a class="skip-link" href="#main-content">Перейти к содержимому</a>
+<header class="site-header">
+<h1 class="site-header__title">
     Каталог автомобилей
    </h1>
-   <p class="site-header__subtitle">
+<p class="site-header__subtitle">
     Выберите автомобиль для своей поездки.
    </p>
-  </header>
-  <nav aria-label="Основная навигация" class="nav">
-   <ul class="nav__list">
-    <li class="nav__item">
-     <a class="nav__link" href="index.html">
+</header>
+<nav aria-label="Основная навигация" class="nav">
+<ul class="nav__list">
+<li class="nav__item">
+<a class="nav__link" href="index.html">
       Главная
      </a>
-    </li>
-    <li class="nav__item">
-     <a aria-current="page" class="nav__link nav__link_active" href="catalog.html">
+</li>
+<li class="nav__item">
+<a aria-current="page" class="nav__link nav__link_active" href="catalog.html">
       Автомобили
      </a>
-    </li>
-    <li class="nav__item">
-     <a class="nav__link" href="detail.html">
+</li>
+<li class="nav__item">
+<a class="nav__link" href="detail.html">
       Об автомобиле
      </a>
-    </li>
-    <li class="nav__item">
-     <a class="nav__link" href="collection.html">
+</li>
+<li class="nav__item">
+<a class="nav__link" href="collection.html">
       История поездок
      </a>
-    </li>
-    <li class="nav__item">
-     <a class="nav__link" href="checkout.html">
+</li>
+<li class="nav__item">
+<a class="nav__link" href="checkout.html">
       Бронирование
      </a>
-    </li>
-   </ul>
-  </nav>
-  <main class="page__content content">
-   <section aria-label="Фильтры каталога" class="content__filters filters">
-    <h2 class="filters__title">
+</li>
+</ul>
+</nav>
+<main class="page__content content content_catalog" id="main-content" tabindex="-1">
+<aside aria-labelledby="filters-title" class="content__filters filters">
+<h2 class="filters__title" id="filters-title">
      Фильтры автопарка
     </h2>
-    <label class="filters__label" for="class-filter">
+<label class="filters__label" for="class-filter">
      Класс автомобиля
     </label>
-    <select class="filters__select" id="class-filter" name="class">
-     <option value="all">
+<select class="filters__select" id="class-filter" name="class">
+<option value="all">
       Все автомобили
      </option>
-     <option value="economy">
+<option value="economy">
       Эконом
      </option>
-    </select>
-    <label class="filters__label" for="insurance-filter">
+</select>
+<label class="filters__label" for="insurance-filter">
      Страховка
     </label>
-    <select class="filters__select" id="insurance-filter" name="insurance">
-     <option value="all">
+<select class="filters__select" id="insurance-filter" name="insurance">
+<option value="all">
       Любая
      </option>
-     <option value="basic">
+<option value="basic">
       Базовая
      </option>
-     <option value="extended">
+<option value="extended">
       Расширенная
      </option>
-    </select>
-   </section>
-   <section class="content__section section">
-    <h2 class="section__title">
+</select>
+</aside>
+<section class="content__section section">
+<h2 class="section__title">
      Доступные автомобили
     </h2>
-    <article class="section__card car-card">
-     <h3 class="car-card__title">
+
+
+
+<div class="car-grid"><article class="section__card car-card">
+<h3 class="car-card__title">
       Hyundai Solaris
      </h3>
-     <div class="car-card__photo">
-      <img alt="Седан Hyundai Solaris серебристого цвета" class="car-card__image" src="images/solaris.jpg"/>
-      <span class="car-card__insurance">
+<div class="car-card__photo">
+<img alt="Седан Hyundai Solaris серебристого цвета" class="car-card__image" decoding="async" loading="lazy" src="images/solaris.jpg"/>
+<span class="car-card__insurance">
        ✓ Страховка включена
       </span>
-     </div>
-     <p class="car-card__description">
+</div><ul aria-label="Характеристики автомобиля" class="car-card__specs"><li>⚙ Автомат</li><li>♙ 5 мест</li></ul>
+<p class="car-card__description">
       Экономичный городской седан для повседневных поездок.
      </p>
-     <p class="car-card__price">
+<p class="car-card__price">
       Стоимость: 12 ₽/мин
      </p>
-     <p class="car-card__action">
-      <a class="button button_primary" href="detail.html">
+<p class="car-card__action">
+<a class="button button_primary" href="detail.html">
        Подробнее об автомобиле
       </a>
-     </p>
-    </article>
-    <article class="section__card car-card">
-     <h3 class="car-card__title">
+</p>
+</article><article class="section__card car-card">
+<h3 class="car-card__title">
       Kia Rio
      </h3>
-     <div class="car-card__photo">
-      <img alt="Автомобиль Kia Rio на городской улице" class="car-card__image" src="images/rio.jpg"/>
-      <span class="car-card__insurance">
+<div class="car-card__photo">
+<img alt="Автомобиль Kia Rio на городской улице" class="car-card__image" decoding="async" loading="lazy" src="images/rio.jpg"/>
+<span class="car-card__insurance">
        ✓ Базовая страховка
       </span>
-     </div>
-     <p class="car-card__description">
+</div><ul aria-label="Характеристики автомобиля" class="car-card__specs"><li>⚙ Автомат</li><li>♙ 5 мест</li></ul>
+<p class="car-card__description">
       Компактный автомобиль для комфортного передвижения по городу.
      </p>
-     <p class="car-card__price">
+<p class="car-card__price">
       Стоимость: 13 ₽/мин
      </p>
-     <p class="car-card__action">
-      <a class="button button_primary" href="detail.html">
+<p class="car-card__action">
+<a class="button button_primary" href="detail.html">
        Подробнее об автомобиле
       </a>
-     </p>
-    </article>
-    <article class="section__card car-card">
-     <h3 class="car-card__title">
+</p>
+</article><article class="section__card car-card">
+<h3 class="car-card__title">
       Volkswagen Polo
      </h3>
-     <div class="car-card__photo">
-      <img alt="Volkswagen Polo, вид спереди и сбоку" class="car-card__image" src="images/polo.jpg"/>
-      <span class="car-card__insurance">
+<div class="car-card__photo">
+<img alt="Volkswagen Polo, вид спереди и сбоку" class="car-card__image" decoding="async" loading="lazy" src="images/polo.jpg"/>
+<span class="car-card__insurance">
        ✓ Страховка включена
       </span>
-     </div>
-     <p class="car-card__description">
+</div><ul aria-label="Характеристики автомобиля" class="car-card__specs"><li>⚙ Автомат</li><li>♙ 5 мест</li></ul>
+<p class="car-card__description">
       Практичный автомобиль с вместительным багажником.
      </p>
-     <p class="car-card__price">
+<p class="car-card__price">
       Стоимость: 14 ₽/мин
      </p>
-     <p class="car-card__action">
-      <a class="button button_primary" href="detail.html">
+<p class="car-card__action">
+<a class="button button_primary" href="detail.html">
        Подробнее об автомобиле
       </a>
-     </p>
-    </article>
-   </section>
-  </main>
-  <footer class="footer">
-   <p class="footer__copy">
+</p>
+</article></div></section>
+</main>
+<footer class="footer">
+<p class="footer__copy">
     © 2026 DriveNow.
    </p>
-   <address class="footer__address">
+<address class="footer__address">
     Почта:
     <a class="footer__link" href="mailto:azvalv1@mail.ru">
      azvalv1@mail.ru
     </a>
-   </address>
-  </footer>
- </body>
+</address>
+</footer>
+</body>
 </html>
