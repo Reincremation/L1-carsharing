@@ -8,6 +8,7 @@
    Автомобили — DriveNow
   </title>
 <link href="css/style.css" rel="stylesheet"/>
+<script src="js/main.js" defer></script>
 </head>
 <body class="page page_catalog"><a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header class="site-header">
@@ -62,6 +63,9 @@
 <option value="economy">
       Эконом
      </option>
+<option value="business">
+      Бизнес
+     </option>
 </select>
 <label class="filters__label" for="insurance-filter">
      Страховка
@@ -85,70 +89,7 @@
 
 
 
-<div class="car-grid"><article class="section__card car-card">
-<h3 class="car-card__title">
-      Hyundai Solaris
-     </h3>
-<div class="car-card__photo">
-<img alt="Седан Hyundai Solaris серебристого цвета" class="car-card__image" decoding="async" loading="lazy" src="images/solaris.jpg"/>
-<span class="car-card__insurance">
-       ✓ Страховка включена
-      </span>
-</div><ul aria-label="Характеристики автомобиля" class="car-card__specs"><li>⚙ Автомат</li><li>♙ 5 мест</li></ul>
-<p class="car-card__description">
-      Экономичный городской седан для повседневных поездок.
-     </p>
-<p class="car-card__price">
-      Стоимость: 12 ₽/мин
-     </p>
-<p class="car-card__action">
-<a class="button button_primary" href="detail.html">
-       Подробнее об автомобиле
-      </a>
-</p>
-</article><article class="section__card car-card">
-<h3 class="car-card__title">
-      Kia Rio
-     </h3>
-<div class="car-card__photo">
-<img alt="Автомобиль Kia Rio на городской улице" class="car-card__image" decoding="async" loading="lazy" src="images/rio.jpg"/>
-<span class="car-card__insurance">
-       ✓ Базовая страховка
-      </span>
-</div><ul aria-label="Характеристики автомобиля" class="car-card__specs"><li>⚙ Автомат</li><li>♙ 5 мест</li></ul>
-<p class="car-card__description">
-      Компактный автомобиль для комфортного передвижения по городу.
-     </p>
-<p class="car-card__price">
-      Стоимость: 13 ₽/мин
-     </p>
-<p class="car-card__action">
-<a class="button button_primary" href="detail.html">
-       Подробнее об автомобиле
-      </a>
-</p>
-</article><article class="section__card car-card">
-<h3 class="car-card__title">
-      Volkswagen Polo
-     </h3>
-<div class="car-card__photo">
-<img alt="Volkswagen Polo, вид спереди и сбоку" class="car-card__image" decoding="async" loading="lazy" src="images/polo.jpg"/>
-<span class="car-card__insurance">
-       ✓ Страховка включена
-      </span>
-</div><ul aria-label="Характеристики автомобиля" class="car-card__specs"><li>⚙ Автомат</li><li>♙ 5 мест</li></ul>
-<p class="car-card__description">
-      Практичный автомобиль с вместительным багажником.
-     </p>
-<p class="car-card__price">
-      Стоимость: 14 ₽/мин
-     </p>
-<p class="car-card__action">
-<a class="button button_primary" href="detail.html">
-       Подробнее об автомобиле
-      </a>
-</p>
-</article></div></section>
+<div class="car-grid" id="catalog-container"></div></section>
 </main>
 <footer class="footer">
 <p class="footer__copy">

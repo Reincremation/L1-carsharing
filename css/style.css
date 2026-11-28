@@ -229,8 +229,34 @@ img {
   background: #f9fcfd;
 }
 .car-card__title {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 1.3rem;
+}
+.car-card__info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 12px;
+}
+.car-card__category {
+  color: #637788;
+  font-size: 0.9rem;
+}
+.car-card__status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.car-card__status_free {
+  color: #0c603b;
+  background: #d8f2e2;
+}
+.car-card__status_busy {
+  color: #8c3a21;
+  background: #fbe3d9;
 }
 .car-card__photo {
   position: relative;
@@ -286,6 +312,18 @@ img {
 }
 .car-card__action .button {
   width: 100%;
+}
+.car-card__busy-label {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 9px;
+  background: #ebeff1;
+  color: #4d6573;
+  font-weight: 700;
+  text-align: center;
+}
+.car-card_unavailable {
+  background: #f4f7f8;
 }
 
 .car-details {
