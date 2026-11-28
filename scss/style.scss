@@ -168,3 +168,8 @@ img { max-width: 100%; }
   .nav__list { gap: 28px; }
 }
 
+
+.car-card__options { display: grid; gap: 6px; margin-top: 10px; }
+.car-card__options:empty { display: none; }
+.car-card__options .button { padding: 7px; font-size: 0.85rem; }
+.car-card__options .button[aria-pressed="true"] { background: #d8f2e2; color: #0c603b; }

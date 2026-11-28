@@ -1,6 +1,6 @@
 "use strict";
 
-const cars = [
+const defaultCars = [
   {
     "id": 1,
     "brand": "Hyundai",
@@ -318,6 +318,25 @@ const cars = [
   }
 ];
 
+// Восстановление данных из локального хранилища.
+const cars = JSON.parse(localStorage.getItem("drivenowCars")) || defaultCars;
+const bookings = JSON.parse(localStorage.getItem("drivenowBookings")) || [];
+
+function saveCars() {
+  localStorage.setItem("drivenowCars", JSON.stringify(cars));
+}
+
+function saveBookings() {
+  localStorage.setItem("drivenowBookings", JSON.stringify(bookings));
+}
+
+function getPrice(car) {
+  let price = car.pricePerMinute;
+  if (car.extraInsurance) price += 2;
+  if (car.childSeat) price += 1;
+  return price;
+}
+
 function findNodeById(root, requiredId) {
   if (root.id === requiredId) {
     return root;
@@ -361,6 +380,8 @@ class Car extends ItemCard {
     this.insurance = data.insurance;
     this.features = data.features;
     this.description = data.description;
+    this.extraInsurance = Boolean(data.extraInsurance);
+    this.childSeat = Boolean(data.childSeat);
   }
 
   render() {
@@ -412,26 +433,47 @@ class Car extends ItemCard {
 
     const description = this.createTextNode("p", "car-card__description", this.description);
     const price = this.createTextNode(
-      "p", "car-card__price", `Стоимость: ${this.pricePerMinute} ₽/мин`
+      "p", "car-card__price", `Стоимость: ${getPrice(this)} ₽/мин`
     );
     const action = document.createElement("p");
     action.className = "car-card__action";
 
     if (this.isAvailable) {
       const link = this.createTextNode("a", "button button_primary", "Подробнее об автомобиле");
-      link.setAttribute("href", "detail.html");
+      link.setAttribute("href", `detail.html?id=${this.id}`);
       link.setAttribute("aria-label", `Перейти на страницу информации об автомобилях (выбран ${this.brand} ${this.model})`);
       action.append(link);
     } else {
       action.append(this.createTextNode("span", "car-card__busy-label", "Сейчас недоступен"));
     }
 
-    card.append(title, info, photo, specs, description, price, action);
+    const options = document.createElement("div");
+    options.className = "car-card__options";
+
+    if (this.isAvailable) {
+      const insuranceButton = this.createTextNode("button", "button",
+        `Доп. страховка (+2 ₽/мин): ${this.extraInsurance ? "да" : "нет"}`);
+      insuranceButton.type = "button";
+      insuranceButton.dataset.option = "extraInsurance";
+      insuranceButton.dataset.id = String(this.id);
+      insuranceButton.setAttribute("aria-pressed", String(this.extraInsurance));
+
+      const seatButton = this.createTextNode("button", "button",
+        `Детское кресло (+1 ₽/мин): ${this.childSeat ? "да" : "нет"}`);
+      seatButton.type = "button";
+      seatButton.dataset.option = "childSeat";
+      seatButton.dataset.id = String(this.id);
+      seatButton.setAttribute("aria-pressed", String(this.childSeat));
+      options.append(insuranceButton, seatButton);
+    }
+
+    card.append(title, info, photo, specs, description, price, options, action);
     return card;
   }
 }
 
 function renderCatalog(carData, catalogContainer) {
+  catalogContainer.replaceChildren();
   for (const data of carData) {
     const car = new Car(data);
     catalogContainer.append(car.render());
@@ -463,7 +505,27 @@ const catalogContainer = findNodeById(document.body, "catalog-container");
 if (catalogContainer !== null) {
   renderCatalog(cars, catalogContainer);
 
-  console.log("Лабораторная №4 — вариант 6 (DriveNow)");
+  // Один обработчик для всех кнопок каталога.
+  catalogContainer.addEventListener("click", function (event) {
+    let button = event.target;
+    while (button !== catalogContainer && !button.dataset.option) {
+      button = button.parentElement;
+    }
+    if (button === catalogContainer) return;
+
+    const car = cars.find((item) => item.id === Number(button.dataset.id));
+    if (!car || !car.isAvailable) return;
+
+    if (button.dataset.option === "extraInsurance") {
+      car.extraInsurance = !car.extraInsurance;
+    } else if (button.dataset.option === "childSeat") {
+      car.childSeat = !car.childSeat;
+    }
+    saveCars();
+    renderCatalog(cars, catalogContainer);
+  });
+
+  console.log("Лабораторная №5 — вариант 6 (DriveNow)");
   console.log("Всего автомобилей в каталоге:", cars.length);
   console.log("Марки свободных автомобилей (без повторений):", getAvailableBrands(cars));
 
@@ -475,4 +537,118 @@ if (catalogContainer !== null) {
       `${cheapestBusiness.brand} ${cheapestBusiness.model} — ${cheapestBusiness.pricePerMinute} ₽/мин`
     );
   }
+}
+
+// Выбранный автомобиль передаётся в адресе страницы.
+const selectedId = Number(new URLSearchParams(window.location.search).get("id")) || 1;
+const selectedCar = cars.find((car) => car.id === selectedId);
+const detailTitle = findNodeById(document.body, "detail-title");
+if (detailTitle !== null && selectedCar) {
+  detailTitle.textContent = `${selectedCar.brand} ${selectedCar.model}`;
+  document.title = `${selectedCar.brand} ${selectedCar.model} — DriveNow`;
+  const photo = findNodeById(document.body, "detail-photo");
+  photo.src = selectedCar.image;
+  photo.alt = detailTitle.textContent;
+  findNodeById(document.body, "detail-description").textContent = selectedCar.description;
+  findNodeById(document.body, "detail-class").textContent = `Класс: ${selectedCar.carClass}`;
+  findNodeById(document.body, "detail-seats").textContent = `Количество мест: ${selectedCar.seats}`;
+  findNodeById(document.body, "detail-transmission").textContent = `Коробка передач: ${selectedCar.transmission}`;
+  findNodeById(document.body, "detail-price").textContent = `Стоимость аренды: ${getPrice(selectedCar)} ₽/мин`;
+  const bookingLink = findNodeById(document.body, "booking-link");
+  if (selectedCar.isAvailable) {
+    bookingLink.href = `checkout.html?id=${selectedCar.id}`;
+  } else {
+    bookingLink.textContent = "Сейчас недоступен";
+    bookingLink.removeAttribute("href");
+  }
+}
+
+const bookingForm = findNodeById(document.body, "booking-form");
+if (bookingForm !== null) {
+  const fields = bookingForm.elements;
+  const carSelect = fields.car;
+  const message = findNodeById(document.body, "booking-message");
+
+  for (const car of cars) {
+    if (car.isAvailable) {
+      const option = document.createElement("option");
+      option.value = String(car.id);
+      option.textContent = `${car.brand} ${car.model} (№${car.id})`;
+      carSelect.append(option);
+    }
+  }
+
+  function setOptions() {
+    const car = cars.find((item) => item.id === Number(carSelect.value));
+    fields.insurance.value = car && car.extraInsurance ? "extended" : "basic";
+    fields.child_seat.checked = Boolean(car && car.childSeat);
+  }
+
+  if (selectedCar && selectedCar.isAvailable && window.location.search) {
+    carSelect.value = String(selectedId);
+  }
+  setOptions();
+  carSelect.addEventListener("change", setOptions);
+
+  bookingForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const car = cars.find((item) => item.id === Number(carSelect.value));
+    const start = new Date(fields.start.value);
+    const end = new Date(fields.end.value);
+    if (!car || !car.isAvailable) return;
+    if (end <= start) {
+      message.textContent = "Дата окончания должна быть позже даты начала.";
+      return;
+    }
+
+    const minutes = (end - start) / 60000;
+    let price = car.pricePerMinute;
+    if (fields.insurance.value === "extended") price += 2;
+    if (fields.insurance.value === "full") price += 3;
+    if (fields.child_seat.checked) price += 1;
+
+    const booking = {
+      id: Date.now(),
+      carId: car.id,
+      carName: `${car.brand} ${car.model}`,
+      start: fields.start.value,
+      end: fields.end.value,
+      insurance: fields.insurance.value,
+      childSeat: fields.child_seat.checked,
+      name: fields.namedItem("name").value,
+      phone: fields.phone.value,
+      email: fields.email.value,
+      comment: fields.comment.value,
+      total: Math.round(price * minutes * 100) / 100
+    };
+    bookings.push(booking);
+    saveBookings();
+    bookingForm.reset();
+    setOptions();
+    message.textContent = "Бронирование сохранено. Посмотреть его можно в истории поездок.";
+  });
+}
+
+function renderBookings(container) {
+  container.replaceChildren();
+  if (bookings.length === 0) {
+    container.textContent = "Пока нет бронирований.";
+    return;
+  }
+  for (const booking of bookings) {
+    const item = document.createElement("p");
+    item.className = "notice";
+    const insuranceNames = { basic: "Базовая", extended: "Расширенная", full: "Полная" };
+    item.textContent = `${booking.carName} (№${booking.carId}) — ` +
+      `${booking.start.replace("T", " ")} — ${booking.end.replace("T", " ")}; ` +
+      `страховка: ${insuranceNames[booking.insurance]}, кресло: ${booking.childSeat ? "да" : "нет"}; ` +
+      `стоимость: ${booking.total} ₽`;
+    container.append(item);
+  }
+}
+
+const bookingsContainer = findNodeById(document.body, "bookings-container");
+if (bookingsContainer !== null) {
+  renderBookings(bookingsContainer);
 }

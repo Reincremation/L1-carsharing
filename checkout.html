@@ -49,7 +49,7 @@
 </ul>
 </nav>
 <main class="page__content content" id="main-content" tabindex="-1">
-<form action="#" aria-label="Заявка на бронирование автомобиля" class="booking-form" method="post">
+<form id="booking-form" action="#" aria-label="Заявка на бронирование автомобиля" class="booking-form" method="post">
 <fieldset class="booking-form__fieldset">
 <legend class="booking-form__legend">
       Данные бронирования
@@ -62,15 +62,6 @@
 <option value="">
         Выберите автомобиль
        </option>
-<option value="solaris">
-        Hyundai Solaris
-       </option>
-<option value="rio">
-        Kia Rio
-       </option>
-<option value="polo">
-        Volkswagen Polo
-       </option>
 </select>
 </p>
 <p class="booking-form__group">
@@ -78,6 +69,10 @@
        Дата и время начала аренды:
       </label>
 <input class="booking-form__input" id="start" name="start" required="" type="datetime-local"/>
+</p>
+<p class="booking-form__group">
+<label class="booking-form__label" for="end">Дата и время окончания аренды:</label>
+<input class="booking-form__input" id="end" name="end" required type="datetime-local"/>
 </p>
 <fieldset class="booking-form__fieldset">
 <legend class="booking-form__legend">
@@ -90,18 +85,18 @@
        </label>
 <input class="booking-form__choice" id="insurance-extended" name="insurance" type="radio" value="extended"/>
 <label class="booking-form__label" for="insurance-extended">
-        Расширенная
+        Расширенная (+2 ₽/мин)
        </label>
 <input class="booking-form__choice" id="insurance-full" name="insurance" type="radio" value="full"/>
 <label class="booking-form__label" for="insurance-full">
-        Полная
+        Полная (+3 ₽/мин)
        </label>
 </p>
 </fieldset>
 <p class="booking-form__group">
 <input class="booking-form__choice" id="child-seat" name="child_seat" type="checkbox" value="yes"/>
 <label class="booking-form__label" for="child-seat">
-       Требуется детское кресло
+       Требуется детское кресло (+1 ₽/мин)
       </label>
 </p>
 <p class="booking-form__group">
@@ -114,7 +109,7 @@
 <label class="booking-form__label" for="phone">
        Контактный телефон:
       </label>
-<input class="booking-form__input" id="phone" name="phone" pattern="[+0-9() \-]{7,20}" required="" type="tel"/>
+<input class="booking-form__input" id="phone" name="phone" pattern="[+0-9\(\) \-]{7,20}" required="" type="tel"/>
 </p>
 <p class="booking-form__group">
 <label class="booking-form__label" for="email">
@@ -134,6 +129,8 @@
       </button>
 </p>
 </fieldset>
+<p class="section__text" id="booking-message" role="status"></p>
+<p><a class="button" href="collection.html">Мои бронирования</a></p>
 </form>
 </main>
 <footer class="footer">
