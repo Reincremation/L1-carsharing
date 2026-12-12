@@ -7,8 +7,7 @@
 <title>
    Бронирование — DriveNow
   </title>
-<link href="css/style.css" rel="stylesheet"/>
-<script src="js/main.js" defer></script>
+<script type="module" src="/src/main.js"></script>
 </head>
 <body class="page page_checkout"><a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header class="site-header">
@@ -49,6 +48,7 @@
 </ul>
 </nav>
 <main class="page__content content" id="main-content" tabindex="-1">
+<p class="request-message" id="loading-message" role="status">Загрузка данных...</p>
 <form id="booking-form" action="#" aria-label="Заявка на бронирование автомобиля" class="booking-form" method="post">
 <fieldset class="booking-form__fieldset">
 <legend class="booking-form__legend">
@@ -124,7 +124,7 @@
 <textarea class="booking-form__input" id="comment" maxlength="500" name="comment" rows="4"></textarea>
 </p>
 <p class="booking-form__group">
-<button class="button button_primary" type="submit">
+<button class="button button_primary" id="booking-submit" type="submit" disabled>
        Отправить заявку
       </button>
 </p>

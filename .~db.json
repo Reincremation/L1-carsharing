@@ -1,0 +1,320 @@
+{
+  "cars": [
+    {
+      "id": 1,
+      "brand": "Hyundai",
+      "model": "Solaris",
+      "carClass": "эконом",
+      "pricePerMinute": 12,
+      "status": "свободен",
+      "isAvailable": true,
+      "image": "images/solaris.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Кондиционер",
+        "Bluetooth"
+      ],
+      "description": "Экономичный городской седан для повседневных поездок."
+    },
+    {
+      "id": 2,
+      "brand": "Kia",
+      "model": "Rio",
+      "carClass": "эконом",
+      "pricePerMinute": 13,
+      "status": "занят",
+      "isAvailable": false,
+      "image": "images/rio.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Базовая",
+        "included": true
+      },
+      "features": [
+        "Кондиционер",
+        "Подогрев сидений"
+      ],
+      "description": "Компактный автомобиль для комфортного передвижения по городу."
+    },
+    {
+      "id": 3,
+      "brand": "Volkswagen",
+      "model": "Polo",
+      "carClass": "эконом",
+      "pricePerMinute": 14,
+      "status": "свободен",
+      "isAvailable": true,
+      "image": "images/polo.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Климат-контроль",
+        "Парктроник"
+      ],
+      "description": "Практичный седан с вместительным багажником."
+    },
+    {
+      "id": 4,
+      "brand": "Hyundai",
+      "model": "Solaris",
+      "carClass": "эконом",
+      "pricePerMinute": 12.5,
+      "status": "занят",
+      "isAvailable": false,
+      "image": "images/solaris.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Базовая",
+        "included": true
+      },
+      "features": [
+        "Кондиционер",
+        "USB"
+      ],
+      "description": "Удобный вариант для коротких поездок по городу."
+    },
+    {
+      "id": 5,
+      "brand": "Kia",
+      "model": "Rio",
+      "carClass": "эконом",
+      "pricePerMinute": 13.5,
+      "status": "свободен",
+      "isAvailable": true,
+      "image": "images/rio.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Подогрев сидений",
+        "Bluetooth"
+      ],
+      "description": "Маневренный седан для деловых и личных поездок."
+    },
+    {
+      "id": 6,
+      "brand": "Volkswagen",
+      "model": "Polo",
+      "carClass": "эконом",
+      "pricePerMinute": 14.5,
+      "status": "занят",
+      "isAvailable": false,
+      "image": "images/polo.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Базовая",
+        "included": true
+      },
+      "features": [
+        "Кондиционер",
+        "USB"
+      ],
+      "description": "Надёжный автомобиль для ежедневных маршрутов."
+    },
+    {
+      "id": 7,
+      "brand": "Hyundai",
+      "model": "Solaris",
+      "carClass": "эконом",
+      "pricePerMinute": 11.5,
+      "status": "свободен",
+      "isAvailable": true,
+      "image": "images/solaris.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Базовая",
+        "included": true
+      },
+      "features": [
+        "Кондиционер",
+        "USB"
+      ],
+      "description": "Доступный тариф для небольших городских поездок."
+    },
+    {
+      "id": 8,
+      "brand": "Kia",
+      "model": "Rio",
+      "carClass": "эконом",
+      "pricePerMinute": 12.8,
+      "status": "свободен",
+      "isAvailable": true,
+      "image": "images/rio.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Bluetooth",
+        "Кондиционер"
+      ],
+      "description": "Удобный автомобиль с автоматической коробкой передач."
+    },
+    {
+      "id": 9,
+      "brand": "Volkswagen",
+      "model": "Polo",
+      "carClass": "эконом",
+      "pricePerMinute": 14.2,
+      "status": "занят",
+      "isAvailable": false,
+      "image": "images/polo.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Парктроник",
+        "Климат-контроль"
+      ],
+      "description": "Просторный городской седан с удобным салоном."
+    },
+    {
+      "id": 10,
+      "brand": "Toyota",
+      "model": "Camry",
+      "carClass": "бизнес",
+      "pricePerMinute": 22,
+      "status": "свободен",
+      "isAvailable": true,
+      "image": "images/camry.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Климат-контроль",
+        "Кожаный салон"
+      ],
+      "description": "Комфортный седан бизнес-класса для длительных поездок."
+    },
+    {
+      "id": 11,
+      "brand": "BMW",
+      "model": "320i",
+      "carClass": "бизнес",
+      "pricePerMinute": 30,
+      "status": "занят",
+      "isAvailable": false,
+      "image": "images/bmw.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Климат-контроль",
+        "Камера заднего вида"
+      ],
+      "description": "Динамичный седан для комфортных деловых поездок."
+    },
+    {
+      "id": 12,
+      "brand": "Mercedes-Benz",
+      "model": "C 180",
+      "carClass": "бизнес",
+      "pricePerMinute": 35,
+      "status": "свободен",
+      "isAvailable": true,
+      "image": "images/mercedes.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Кожаный салон",
+        "Парктроник"
+      ],
+      "description": "Премиальный уровень комфорта для важных маршрутов."
+    },
+    {
+      "id": 13,
+      "brand": "Toyota",
+      "model": "Camry",
+      "carClass": "бизнес",
+      "pricePerMinute": 25,
+      "status": "занят",
+      "isAvailable": false,
+      "image": "images/camry.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Базовая",
+        "included": true
+      },
+      "features": [
+        "Климат-контроль",
+        "Подогрев сидений"
+      ],
+      "description": "Вместительный автомобиль для поездок с комфортом."
+    },
+    {
+      "id": 14,
+      "brand": "BMW",
+      "model": "320i",
+      "carClass": "бизнес",
+      "pricePerMinute": 29,
+      "status": "свободен",
+      "isAvailable": true,
+      "image": "images/bmw.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Камера заднего вида",
+        "Климат-контроль"
+      ],
+      "description": "Автомобиль бизнес-класса с современным оснащением."
+    },
+    {
+      "id": 15,
+      "brand": "Mercedes-Benz",
+      "model": "C 180",
+      "carClass": "бизнес",
+      "pricePerMinute": 31,
+      "status": "занят",
+      "isAvailable": false,
+      "image": "images/mercedes.jpg",
+      "seats": 5,
+      "transmission": "Автомат",
+      "insurance": {
+        "type": "Расширенная",
+        "included": true
+      },
+      "features": [
+        "Парктроник",
+        "Кожаный салон"
+      ],
+      "description": "Комфортабельный автомобиль для поездок по городу."
+    }
+  ],
+  "bookings": []
+}

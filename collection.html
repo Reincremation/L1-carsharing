@@ -7,8 +7,7 @@
 <title>
    История поездок — DriveNow
   </title>
-<link href="css/style.css" rel="stylesheet"/>
-<script src="js/main.js" defer></script>
+<script type="module" src="/src/main.js"></script>
 </head>
 <body class="page page_collection"><a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header class="site-header">
@@ -51,6 +50,7 @@
 <main class="page__content content" id="main-content" tabindex="-1">
 <section class="content__section section">
 <h2 class="section__title">Мои бронирования</h2>
+<p class="request-message" id="loading-message" role="status">Загрузка данных...</p>
 <div id="bookings-container"></div>
 </section>
 <section class="content__section section">

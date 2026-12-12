@@ -5,15 +5,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>
-   Hyundai Solaris — DriveNow
+   Об автомобиле — DriveNow
   </title>
-<link href="css/style.css" rel="stylesheet"/>
-<script src="js/main.js" defer></script>
+<script type="module" src="/src/main.js"></script>
 </head>
 <body class="page page_detail"><a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header class="site-header">
 <h1 class="site-header__title" id="detail-title">
-    Hyundai Solaris
+    Об автомобиле
    </h1>
 <p class="site-header__subtitle">
     Подробная информация об автомобиле.
@@ -49,44 +48,37 @@
 </ul>
 </nav>
 <main class="page__content content content_detail" id="main-content" tabindex="-1">
-<article class="car-details">
-<img id="detail-photo" alt="Серебристый Hyundai Solaris, выбранный для аренды" class="car-details__image" decoding="async" loading="lazy" src="images/solaris.jpg"/>
+<div>
+<p class="request-message" id="loading-message" role="status">Загрузка данных...</p>
+<article class="car-details" id="detail-content" hidden>
+<img id="detail-photo" alt="" class="car-details__image" decoding="async" loading="lazy"/>
 <section class="car-details__section">
 <h2 class="car-details__heading">
       Описание
      </h2>
-<p class="car-details__text" id="detail-description">
-      Hyundai Solaris — компактный седан, подходящий для поездок по городу и коротких маршрутов за его пределами.
-     </p>
+<p class="car-details__text" id="detail-description"></p>
 </section>
 <section class="car-details__section">
 <h2 class="car-details__heading">
       Характеристики
      </h2>
 <ul class="car-details__list">
-<li class="car-details__item" id="detail-class">
-       Класс: эконом
-      </li>
+<li class="car-details__item" id="detail-class"></li>
 <li class="car-details__item">
        Тип кузова: седан
       </li>
-<li class="car-details__item" id="detail-seats">
-       Количество мест: 5
-      </li>
-<li class="car-details__item" id="detail-transmission">
-       Коробка передач: автоматическая
-      </li>
-<li class="car-details__item" id="detail-price">
-       Стоимость аренды: 12 ₽/мин
-      </li>
+<li class="car-details__item" id="detail-seats"></li>
+<li class="car-details__item" id="detail-transmission"></li>
+<li class="car-details__item" id="detail-price"></li>
 </ul>
 </section>
 <p class="car-details__action">
-<a class="button button_primary" id="booking-link" href="checkout.html">
+<a class="button button_primary" id="booking-link" >
       Забронировать автомобиль
      </a>
 </p>
 </article>
+</div>
 <aside class="content__notice notice">
 <p>
      Перед началом поездки проверьте состояние автомобиля и уровень топлива.
