@@ -1,8 +1,10 @@
 <script setup>
+import { storeToRefs } from 'pinia';
+import { useBookingStore } from '../stores/collection.js';
 import PageSection from '../components/PageSection.vue';
 
-defineProps({ bookings: Array, bookingCount: Number, bookingTotal: Number });
-const emit = defineEmits(['remove-booking']);
+const bookingStore = useBookingStore();
+const { bookings, bookingCount, bookingTotal, trips, tripTotal } = storeToRefs(bookingStore);
 </script>
 
 <template>
@@ -28,13 +30,14 @@ const emit = defineEmits(['remove-booking']);
               <span v-if="booking.childSeat">, детское кресло</span>
             </td>
             <td class="trip-table__cell">{{ booking.total.toFixed(2) }} ₽</td>
-            <td class="trip-table__cell"><button type="button" class="button" @click="emit('remove-booking', booking.id)">Отменить</button></td>
+            <td class="trip-table__cell"><button type="button" class="button" @click="bookingStore.removeBooking(booking.id)">Отменить</button></td>
           </tr>
         </tbody>
       </table>
     </div>
     <p v-else>Бронирований пока нет.</p>
     <template #footer>
+      <button v-if="bookings.length" class="button" type="button" @click="bookingStore.clearCollection()">Очистить бронирования</button>
       <p>Количество бронирований: {{ bookingCount }}</p>
       <strong>Общая стоимость: {{ bookingTotal.toFixed(2) }} ₽</strong>
     </template>
@@ -71,73 +74,12 @@ const emit = defineEmits(['remove-booking']);
    </tr>
   </thead>
   <tbody>
-   <tr class="trip-table__row">
-    <td class="trip-table__cell">
-     Дом — офис
-    </td>
-    <td class="trip-table__cell">
-     03.10.2026
-    </td>
-    <td class="trip-table__cell">
-     Hyundai Solaris
-    </td>
-    <td class="trip-table__cell">
-     35 мин
-    </td>
-    <td class="trip-table__cell">
-     420 ₽
-    </td>
-   </tr>
-   <tr class="trip-table__row">
-    <td class="trip-table__cell">
-     Офис — вокзал
-    </td>
-    <td class="trip-table__cell">
-     08.10.2026
-    </td>
-    <td class="trip-table__cell">
-     Kia Rio
-    </td>
-    <td class="trip-table__cell">
-     28 мин
-    </td>
-    <td class="trip-table__cell">
-     364 ₽
-    </td>
-   </tr>
-   <tr class="trip-table__row">
-    <td class="trip-table__cell">
-     Вокзал — дом
-    </td>
-    <td class="trip-table__cell">
-     12.10.2026
-    </td>
-    <td class="trip-table__cell">
-     Volkswagen Polo
-    </td>
-    <td class="trip-table__cell">
-     40 мин
-    </td>
-    <td class="trip-table__cell">
-     560 ₽
-    </td>
-   </tr>
-   <tr class="trip-table__row">
-    <td class="trip-table__cell">
-     Дом — торговый центр
-    </td>
-    <td class="trip-table__cell">
-     17.10.2026
-    </td>
-    <td class="trip-table__cell">
-     Hyundai Solaris
-    </td>
-    <td class="trip-table__cell">
-     25 мин
-    </td>
-    <td class="trip-table__cell">
-     300 ₽
-    </td>
+   <tr v-for="trip in trips" :key="trip.id" class="trip-table__row">
+    <td class="trip-table__cell">{{ trip.route }}</td>
+    <td class="trip-table__cell">{{ trip.date }}</td>
+    <td class="trip-table__cell">{{ trip.carName }}</td>
+    <td class="trip-table__cell">{{ trip.duration }} мин</td>
+    <td class="trip-table__cell">{{ trip.total }} ₽</td>
    </tr>
   </tbody>
   <tfoot>
@@ -147,7 +89,7 @@ const emit = defineEmits(['remove-booking']);
     </th>
     <td class="trip-table__cell">
      <strong>
-      1 644 ₽
+      {{ tripTotal }} ₽
      </strong>
     </td>
    </tr>

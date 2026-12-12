@@ -1,35 +1,50 @@
 <script setup>
-defineProps({
-  title: { type: String, required: true },
-  subtitle: { type: String, required: true },
-  page: { type: String, required: true },
-  bookingCount: { type: Number, required: true },
-  bookingTotal: { type: Number, required: true }
-});
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+import { storeToRefs } from 'pinia';
+import { useBookingStore } from '../stores/collection.js';
+import { useCatalogStore } from '../stores/catalog.js';
 
+const route = useRoute();
+const catalog = useCatalogStore();
+const { bookingCount, bookingTotal } = storeToRefs(useBookingStore());
+const pages = {
+  home: ['DriveNow — аренда автомобиля в пару кликов', 'Свобода передвижения по городу без лишних забот.'],
+  catalog: ['Каталог автомобилей', 'Выберите автомобиль для своей поездки.'],
+  detail: ['Об автомобиле', 'Подробная информация об автомобиле.'],
+  collection: ['История поездок', 'Список поездок и расходов.'],
+  checkout: ['Бронирование автомобиля', 'Заполните форму, чтобы запланировать поездку.'],
+  'not-found': ['Страница не найдена', 'Проверьте адрес страницы.']
+};
+const title = computed(() => {
+  const car = route.name === 'detail' ? catalog.getById(route.params.id) : null;
+  return car ? car.brand + ' ' + car.model : (pages[route.name] || pages.home)[0];
+});
+const subtitle = computed(() => (pages[route.name] || pages.home)[1]);
 const links = [
-  { page: 'index', title: 'Главная' },
-  { page: 'catalog', title: 'Автомобили' },
-  { page: 'detail', title: 'Об автомобиле' },
-  { page: 'collection', title: 'История поездок' },
-  { page: 'checkout', title: 'Бронирование' }
+  { to: '/', title: 'Главная' },
+  { to: '/catalog', title: 'Автомобили' },
+  { to: '/collection', title: 'История поездок' },
+  { to: '/checkout', title: 'Бронирование' }
 ];
 </script>
 
 <template>
   <header class="site-header">
-    <a v-if="page !== 'index'" class="site-header__logo" href="index.html">DriveNow</a>
+    <RouterLink v-if="route.name !== 'home'" class="site-header__logo" to="/">DriveNow</RouterLink>
     <h1 class="site-header__title">{{ title }}</h1>
     <p class="site-header__subtitle">{{ subtitle }}</p>
     <p class="site-header__summary">Бронирований: {{ bookingCount }} · Общая стоимость: {{ bookingTotal.toFixed(2) }} ₽</p>
   </header>
   <nav class="nav" aria-label="Основная навигация">
     <ul class="nav__list">
-      <li v-for="link in links" :key="link.page" class="nav__item">
-        <a class="nav__link" :class="{ nav__link_active: page === link.page }"
-          :href="link.page + '.html'" :aria-current="page === link.page ? 'page' : null">
+      <li v-for="link in links" :key="link.to" class="nav__item">
+        <RouterLink class="nav__link" :to="link.to" exact-active-class="nav__link_active">
           {{ link.title }}
-        </a>
+        </RouterLink>
+      </li>
+      <li v-if="route.name === 'detail'" class="nav__item">
+        <RouterLink class="nav__link" :to="route.path" exact-active-class="nav__link_active">Об автомобиле</RouterLink>
       </li>
     </ul>
   </nav>

@@ -1,50 +1,34 @@
 <script setup>
 import { computed, reactive, ref } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useCatalogStore } from '../stores/catalog.js';
+import { useBookingStore } from '../stores/collection.js';
 
-const props = defineProps({
-  items: { type: Array, required: true },
-  selectedId: { type: Number, default: 0 },
-  insuranceOption: { type: String, default: 'basic' },
-  childSeat: { type: Boolean, default: false }
-});
 const emit = defineEmits(['submit-booking']);
-const availableCars = computed(() => props.items.filter(car => car.isAvailable));
-const form = reactive({
-  carId: availableCars.value.some(car => car.id === props.selectedId) ? props.selectedId : '',
-  duration: 30, unit: 'minutes', start: '', insurance: props.insuranceOption,
-  childSeat: props.childSeat, name: '', phone: '', email: '', comment: ''
+const catalog = useCatalogStore();
+const booking = useBookingStore();
+const { cars } = storeToRefs(catalog);
+const { activeBooking, minutes, extraRate, total } = storeToRefs(booking);
+const availableCars = computed(() => cars.value.filter(car => car.isAvailable));
+const selectedCar = computed(() => availableCars.value.find(car => car.id === activeBooking.value.carId));
+const selectedId = computed({
+  get: () => selectedCar.value ? selectedCar.value.id : '',
+  set: id => booking.selectCar(id)
 });
+const form = reactive({ name: '', phone: '', email: '', comment: '' });
 const submitted = ref(false);
-const selectedCar = computed(() => availableCars.value.find(car => car.id === form.carId));
-const minutes = computed(() => Number.isInteger(form.duration) && form.duration > 0
-  ? form.duration * (form.unit === 'days' ? 1440 : 1) : 0);
-const extraRate = computed(() => (form.insurance === 'full' ? 3 : form.insurance === 'extended' ? 2 : 0)
-  + (form.childSeat ? 1 : 0));
-const total = computed(() => selectedCar.value
-  ? Math.round((selectedCar.value.ratePerMinute + extraRate.value) * minutes.value * 100) / 100 : 0);
 const errors = computed(() => ({
   car: !selectedCar.value ? 'Выберите свободный автомобиль.' : '',
   duration: !minutes.value ? 'Укажите целое положительное число.' : '',
-  start: !form.start || !Number.isFinite(Date.parse(form.start)) ? 'Укажите дату и время начала.' : '',
+  start: !activeBooking.value.start || !Number.isFinite(Date.parse(activeBooking.value.start)) ? 'Укажите дату и время начала.' : '',
   name: form.name.length < 2 ? 'Введите ФИО.' : '',
   phone: !/^[+\d ()-]+$/.test(form.phone) || form.phone.replace(/\D/g, '').length < 7 ? 'Введите корректный телефон.' : '',
   email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) ? 'Введите корректную электронную почту.' : ''
 }));
-
 function submitForm() {
   submitted.value = true;
   if (Object.values(errors.value).some(error => error)) return;
-  emit('submit-booking', {
-    carId: form.carId, carName: selectedCar.value.brand + ' ' + selectedCar.value.model,
-    start: form.start, duration: minutes.value, insurance: form.insurance,
-    childSeat: form.childSeat, name: form.name, phone: form.phone, email: form.email,
-    comment: form.comment, total: total.value
-  });
-  submitted.value = false;
-  form.name = '';
-  form.phone = '';
-  form.email = '';
-  form.comment = '';
+  emit('submit-booking', { ...form });
 }
 </script>
 
@@ -53,7 +37,7 @@ function submitForm() {
     <fieldset class="booking-form__fieldset">
       <legend class="booking-form__legend">Данные бронирования</legend>
       <label class="booking-form__label" for="car">Автомобиль:</label>
-      <select class="booking-form__input" id="car" v-model.number="form.carId" required>
+      <select class="booking-form__input" id="car" v-model.number="selectedId" required>
         <option value="">Выберите автомобиль</option>
         <option v-for="car in availableCars" :key="car.id" :value="car.id">
           {{ car.brand }} {{ car.model }} (№{{ car.id }}) — {{ car.ratePerMinute }} ₽/мин
@@ -62,17 +46,17 @@ function submitForm() {
       <p v-if="submitted && errors.car" class="booking-form__error">{{ errors.car }}</p>
       <div class="booking-form__group">
         <label class="booking-form__label" for="start">Дата и время начала аренды:</label>
-        <input class="booking-form__input" id="start" type="datetime-local" v-model="form.start" required>
+        <input class="booking-form__input" id="start" type="datetime-local" v-model="activeBooking.start" required>
         <p v-if="submitted && errors.start" class="booking-form__error">{{ errors.start }}</p>
       </div>
       <div class="booking-form__duration">
         <div>
           <label class="booking-form__label" for="duration">Продолжительность аренды:</label>
-          <input class="booking-form__input" id="duration" type="number" min="1" step="1" v-model.number="form.duration" required>
+          <input class="booking-form__input" id="duration" type="number" min="1" step="1" v-model.number="activeBooking.duration" required>
         </div>
         <div>
           <label class="booking-form__label" for="unit">Единица времени:</label>
-          <select class="booking-form__input" id="unit" v-model="form.unit">
+          <select class="booking-form__input" id="unit" v-model="activeBooking.unit">
             <option value="minutes">Минуты</option>
             <option value="days">Дни</option>
           </select>
@@ -81,10 +65,10 @@ function submitForm() {
       <p v-if="submitted && errors.duration" class="booking-form__error">{{ errors.duration }}</p>
       <fieldset class="booking-form__fieldset booking-form__options">
         <legend class="booking-form__legend">Тип страховки</legend>
-        <label><input type="radio" name="insurance" value="basic" v-model="form.insurance"> Базовая</label>
-        <label><input type="radio" name="insurance" value="extended" v-model="form.insurance"> Расширенная (+2 ₽/мин)</label>
-        <label><input type="radio" name="insurance" value="full" v-model="form.insurance"> Полная (+3 ₽/мин)</label>
-        <label><input type="checkbox" id="child-seat" v-model="form.childSeat"> Детское кресло (+1 ₽/мин)</label>
+        <label><input type="radio" name="insurance" value="basic" v-model="activeBooking.insurance"> Базовая</label>
+        <label><input type="radio" name="insurance" value="extended" v-model="activeBooking.insurance"> Расширенная (+2 ₽/мин)</label>
+        <label><input type="radio" name="insurance" value="full" v-model="activeBooking.insurance"> Полная (+3 ₽/мин)</label>
+        <label><input type="checkbox" id="child-seat" v-model="activeBooking.childSeat"> Детское кресло (+1 ₽/мин)</label>
       </fieldset>
       <div class="notice" aria-live="polite">
         <div v-if="selectedCar">Тариф с опциями: {{ selectedCar.ratePerMinute + extraRate }} ₽/мин</div>

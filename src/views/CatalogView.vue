@@ -1,24 +1,34 @@
 <script setup>
 import { reactive, computed } from 'vue';
+import { useRouter } from 'vue-router';
+import { storeToRefs } from 'pinia';
+import { useCatalogStore } from '../stores/catalog.js';
+import { useBookingStore } from '../stores/collection.js';
 import ItemList from '../components/ItemList.vue';
 import FilterBar from '../components/FilterBar.vue';
 import PageSection from '../components/PageSection.vue';
 
-const props = defineProps({
-  items: { type: Array, required: true },
-  selectedId: Number,
-  insuranceOption: String,
-  childSeat: Boolean,
-  message: String
-});
-const emit = defineEmits(['select-car', 'toggle-option']);
+const router = useRouter();
+const { cars } = storeToRefs(useCatalogStore());
+const booking = useBookingStore();
+const { activeBooking } = storeToRefs(booking);
+
+function selectCar(id) {
+  booking.selectCar(id);
+  router.push({ name: 'checkout' });
+}
+function toggleOption(id, option) {
+  booking.selectCar(id);
+  if (option === 'insurance') booking.updateOptions(id, { insurance: activeBooking.value.insurance === 'basic' ? 'extended' : 'basic' });
+  if (option === 'childSeat') booking.updateOptions(id, { childSeat: !activeBooking.value.childSeat });
+}
 const filters = reactive({
   search: '', carClass: 'all', insurance: 'all', onlyAvailable: false, sort: 'default'
 });
 
 const filteredAndSortedItems = computed(() => {
   const query = filters.search.toLowerCase();
-  const result = props.items.filter(car =>
+  const result = cars.value.filter(car =>
     (car.brand + ' ' + car.model).toLowerCase().includes(query) &&
     (filters.carClass === 'all' || car.carClass === filters.carClass) &&
     (filters.insurance === 'all' || car.insurance.type === filters.insurance) &&
@@ -47,10 +57,9 @@ function resetFilters() {
     v-model:sort="filters.sort" @reset="resetFilters" />
   <PageSection>
     <template #header>Каталог автомобилей</template>
-    <p v-show="message" class="notice" role="status">{{ message }}</p>
-    <ItemList :items="filteredAndSortedItems" :selected-id="selectedId"
-      :insurance-option="insuranceOption" :child-seat="childSeat"
-      @select-car="emit('select-car', $event)" @toggle-option="(id, option) => emit('toggle-option', id, option)"
+    <ItemList :items="filteredAndSortedItems" :selected-id="activeBooking.carId || 0"
+      :insurance-option="activeBooking.insurance" :child-seat="activeBooking.childSeat"
+      @select-car="selectCar" @toggle-option="toggleOption"
       @reset="resetFilters" />
     <template #footer>Всего автомобилей: {{ filteredAndSortedItems.length }}</template>
   </PageSection>

@@ -46,7 +46,7 @@ function bookCar() {
     <p class="car-card__fuel">Топливо: {{ fuelLevel }}%</p>
     <p class="car-card__description">{{ description }}</p>
     <p class="car-card__price">Стоимость: {{ ratePerMinute }} ₽/мин</p>
-    <a class="car-card__details" :href="'detail.html?id=' + id">Подробнее об автомобиле</a>
+    <RouterLink class="car-card__details" :to="{ name: 'detail', params: { id } }">Подробнее об автомобиле</RouterLink>
     <div v-if="isAvailable" class="car-card__options">
       <label><input type="checkbox" :checked="extraInsurance"
         @change="emit('toggle-option', id, 'insurance')"> Доп. страховка (+2 ₽/мин)</label>
