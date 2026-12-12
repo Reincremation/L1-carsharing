@@ -1,11 +1,43 @@
 <script setup>
 import PageSection from '../components/PageSection.vue';
+
+defineProps({ bookings: Array, bookingCount: Number, bookingTotal: Number });
+const emit = defineEmits(['remove-booking']);
 </script>
 
 <template>
 <PageSection>
     <template #header>Мои бронирования</template>
-    <p>Бронирований пока нет.</p>
+    <div v-if="bookings.length > 0" class="table-scroll">
+      <table class="trip-table">
+        <thead><tr>
+          <th class="trip-table__head">Автомобиль</th>
+          <th class="trip-table__head">Начало аренды</th>
+          <th class="trip-table__head">Время</th>
+          <th class="trip-table__head">Опции</th>
+          <th class="trip-table__head">Стоимость</th>
+          <th class="trip-table__head">Действие</th>
+        </tr></thead>
+        <tbody>
+          <tr v-for="booking in bookings" :key="booking.id">
+            <td class="trip-table__cell">{{ booking.carName }} (№{{ booking.carId }})</td>
+            <td class="trip-table__cell">{{ booking.start.replace('T', ' ') }}</td>
+            <td class="trip-table__cell">{{ booking.duration }} мин</td>
+            <td class="trip-table__cell">
+              {{ booking.insurance === 'full' ? 'Полная' : booking.insurance === 'extended' ? 'Расширенная' : 'Базовая' }} страховка
+              <span v-if="booking.childSeat">, детское кресло</span>
+            </td>
+            <td class="trip-table__cell">{{ booking.total.toFixed(2) }} ₽</td>
+            <td class="trip-table__cell"><button type="button" class="button" @click="emit('remove-booking', booking.id)">Отменить</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p v-else>Бронирований пока нет.</p>
+    <template #footer>
+      <p>Количество бронирований: {{ bookingCount }}</p>
+      <strong>Общая стоимость: {{ bookingTotal.toFixed(2) }} ₽</strong>
+    </template>
   </PageSection>
   <PageSection>
     <template #header>Поездки за октябрь 2026 года</template>

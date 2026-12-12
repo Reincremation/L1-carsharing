@@ -13,11 +13,15 @@ const props = defineProps({
   insurance: { type: Object, required: true },
   transmission: { type: String, required: true },
   seats: { type: Number, required: true },
-  description: { type: String, required: true }
+  description: { type: String, required: true },
+  extraInsurance: Boolean,
+  childSeat: Boolean
 });
 
+const emit = defineEmits(['select-car', 'toggle-option']);
+
 function bookCar() {
-  window.location.href = 'checkout.html?id=' + props.id;
+  emit('select-car', props.id);
 }
 </script>
 
@@ -43,9 +47,15 @@ function bookCar() {
     <p class="car-card__description">{{ description }}</p>
     <p class="car-card__price">Стоимость: {{ ratePerMinute }} ₽/мин</p>
     <a class="car-card__details" :href="'detail.html?id=' + id">Подробнее об автомобиле</a>
+    <div v-if="isAvailable" class="car-card__options">
+      <label><input type="checkbox" :checked="extraInsurance"
+        @change="emit('toggle-option', id, 'insurance')"> Доп. страховка (+2 ₽/мин)</label>
+      <label><input type="checkbox" :checked="childSeat"
+        @change="emit('toggle-option', id, 'childSeat')"> Детское кресло (+1 ₽/мин)</label>
+    </div>
     <div class="car-card__action">
       <BaseButton class="car-card__booking" variant="primary" :disabled="!isAvailable" @click="bookCar">
-        {{ isAvailable ? 'Забронировать' : 'Сейчас недоступен' }}
+        {{ isAvailable ? 'Рассчитать поездку' : 'Сейчас недоступен' }}
       </BaseButton>
     </div>
   </article>
@@ -70,6 +80,7 @@ function bookCar() {
   &:hover &__specs { background: #cfe9f2; }
   &__description { margin: 13px 0 9px; flex-grow: 1; }
   &__price { margin: 0; font-size: 1.1rem; font-weight: 700; }
+  &__options { display: grid; gap: 4px; margin-top: 10px; font-size: .9rem; }
   &__action { display: flex; margin: 12px 0 0; }
   &__booking { width: 100%; }
   &_unavailable { background: #f4f7f8; }

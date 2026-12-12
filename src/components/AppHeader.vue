@@ -2,7 +2,9 @@
 defineProps({
   title: { type: String, required: true },
   subtitle: { type: String, required: true },
-  page: { type: String, required: true }
+  page: { type: String, required: true },
+  bookingCount: { type: Number, required: true },
+  bookingTotal: { type: Number, required: true }
 });
 
 const links = [
@@ -19,6 +21,7 @@ const links = [
     <a v-if="page !== 'index'" class="site-header__logo" href="index.html">DriveNow</a>
     <h1 class="site-header__title">{{ title }}</h1>
     <p class="site-header__subtitle">{{ subtitle }}</p>
+    <p class="site-header__summary">Бронирований: {{ bookingCount }} · Общая стоимость: {{ bookingTotal.toFixed(2) }} ₽</p>
   </header>
   <nav class="nav" aria-label="Основная навигация">
     <ul class="nav__list">
@@ -39,6 +42,7 @@ const links = [
   grid-area: header;
   padding: 24px 5%; background: $primary-dark; color: white;
   &__title { margin: 0; font-size: clamp(1.55rem, 4vw, 2.4rem); line-height: 1.25; }
+  &__summary { margin: 8px 0 0; font-size: .95rem; }
   &__subtitle { margin: 10px 0 0; color: #deedf2; }
 }
 
