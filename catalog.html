@@ -1,106 +1,12 @@
 <!DOCTYPE html>
-
 <html lang="ru">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>
-   Автомобили — DriveNow
-  </title>
-<script type="module" src="/src/main.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автомобили — DriveNow</title>
 </head>
-<body class="page page_catalog"><a class="skip-link" href="#main-content">Перейти к содержимому</a>
-<header class="site-header">
-<h1 class="site-header__title">
-    Каталог автомобилей
-   </h1>
-<p class="site-header__subtitle">
-    Выберите автомобиль для своей поездки.
-   </p>
-</header>
-<nav aria-label="Основная навигация" class="nav">
-<ul class="nav__list">
-<li class="nav__item">
-<a class="nav__link" href="index.html">
-      Главная
-     </a>
-</li>
-<li class="nav__item">
-<a aria-current="page" class="nav__link nav__link_active" href="catalog.html">
-      Автомобили
-     </a>
-</li>
-<li class="nav__item">
-<a class="nav__link" href="detail.html">
-      Об автомобиле
-     </a>
-</li>
-<li class="nav__item">
-<a class="nav__link" href="collection.html">
-      История поездок
-     </a>
-</li>
-<li class="nav__item">
-<a class="nav__link" href="checkout.html">
-      Бронирование
-     </a>
-</li>
-</ul>
-</nav>
-<main class="page__content content content_catalog" id="main-content" tabindex="-1">
-<aside aria-labelledby="filters-title" class="content__filters filters">
-<h2 class="filters__title" id="filters-title">
-     Фильтры автопарка
-    </h2>
-<label class="filters__label" for="class-filter">
-     Класс автомобиля
-    </label>
-<select class="filters__select" id="class-filter" name="class">
-<option value="all">
-      Все автомобили
-     </option>
-<option value="economy">
-      Эконом
-     </option>
-<option value="business">
-      Бизнес
-     </option>
-</select>
-<label class="filters__label" for="insurance-filter">
-     Страховка
-    </label>
-<select class="filters__select" id="insurance-filter" name="insurance">
-<option value="all">
-      Любая
-     </option>
-<option value="basic">
-      Базовая
-     </option>
-<option value="extended">
-      Расширенная
-     </option>
-</select>
-</aside>
-<section class="content__section section">
-<h2 class="section__title">
-     Доступные автомобили
-    </h2>
-
-
-
-<p class="request-message" id="loading-message" role="status">Загрузка данных...</p>
-<div class="car-grid" id="catalog-container"></div></section>
-</main>
-<footer class="footer">
-<p class="footer__copy">
-    © 2026 DriveNow.
-   </p>
-<address class="footer__address">
-    Почта:
-    <a class="footer__link" href="mailto:azvalv1@mail.ru">
-     azvalv1@mail.ru
-    </a>
-</address>
-</footer>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
